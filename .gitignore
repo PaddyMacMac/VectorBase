@@ -1,0 +1,15 @@
+node_modules/
+dist/
+demo/
+target/
+.idea/
+.vscode/
+.env*
+*.log
+*.dpapi
+*.key
+*.dump
+*.lnk
+
+
+

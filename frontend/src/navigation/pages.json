@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "catalogue",
+    "label": "Catalogue",
+    "title": "Product catalogue and semantic search | VectorBase",
+    "description": "Search the sample shop by meaning, filter by price and compare products using Gemini embeddings and pgvector."
+  },
+  {
+    "slug": "assistant",
+    "label": "AI assistant",
+    "title": "AI shopping assistant | VectorBase",
+    "description": "Ask a product question in everyday language and check the catalogue records behind each answer."
+  },
+  {
+    "slug": "lab",
+    "label": "Vector lab",
+    "title": "Interactive vector similarity lab | VectorBase",
+    "description": "Change three coordinates, compare cosine distances and see how vector search ranks similar products."
+  },
+  {
+    "slug": "guide",
+    "label": "How it works",
+    "title": "How semantic search and RAG work | VectorBase",
+    "description": "Follow a question from embedding to retrieval and see how a language model uses matching records to answer."
+  },
+  {
+    "slug": "home",
+    "label": "Home",
+    "title": "Semantic search and AI assistants | VectorBase",
+    "description": "Explore semantic search and AI assistants from ClaireTech. Try a product search, ask questions and experiment with vector similarity."
+  },
+  {
+    "slug": "settings",
+    "label": "AI Settings",
+    "title": "AI Settings | VectorBase",
+    "description": "Manage Gemini models, check the database connection and monitor indexing for this VectorBase installation."
+  }
+]

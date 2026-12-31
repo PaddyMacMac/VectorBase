@@ -1,0 +1,144 @@
+/* The canvas and text share one coordinate system on every route. */
+.hero-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, #08071cf5, #090822c9 30%, transparent 52%);
+}
+.hero-frame .prism canvas {
+  mask-image: linear-gradient(90deg, transparent 37%, #000 51%);
+}
+.hero-frame :is(.hero-content, .stage) {
+  position: relative;
+  z-index: 1;
+  width: 49%;
+  min-height: clamp(304px, 26vw, 364px);
+  padding: clamp(30px, 3vw, 44px) 0 clamp(30px, 3vw, 44px)
+    clamp(28px, 3.7vw, 60px);
+}
+.hero-frame h1 {
+  margin: 0 0 16px;
+  font-size: clamp(30px, 3.6vw, 54px);
+  line-height: 1.12;
+}
+.hero-frame .page-title {
+  display: flex;
+  align-items: center;
+  gap: 0.32em;
+  letter-spacing: -0.045em;
+}
+.page-title > svg {
+  flex: none;
+  width: 1.04em;
+  height: 1.04em;
+  padding: 0.2em;
+  color: white;
+  border-radius: 0.29em;
+  background: linear-gradient(#ffffff40, transparent 60%), var(--neon);
+  box-shadow: 0 0 18px #7c5cff80;
+}
+.landing .hero-content h1 {
+  font-size: clamp(32px, 4.65vw, 68px);
+}
+.landing .hero-content h1 em {
+  display: block;
+  margin-top: 12px;
+  font-size: 0.64em;
+  line-height: 1.3;
+  letter-spacing: normal;
+  max-width: 12em;
+  text-wrap: balance;
+}
+.landing .hero-content p {
+  max-width: min(100%, 490px);
+}
+.subhero .leadtext p,
+.subhero .query {
+  width: 100%;
+  max-width: 570px;
+}
+.hero-frame .toggle-motion {
+  bottom: 9px;
+  right: 9px;
+}
+@media (min-width: 721px) and (max-width: 920px) {
+  .subhero .query {
+    gap: 6px;
+    padding-left: 10px;
+  }
+  .subhero .query .btn {
+    padding-inline: 10px;
+  }
+  .subhero .query .btn svg {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .hero-frame {
+    --art-height: clamp(282px, 72vw, 318px);
+  }
+  .hero-frame .toggle-motion {
+    top: 6px;
+    right: 6px;
+  }
+  .hero-frame .prism {
+    height: var(--art-height);
+    inset: 0 0 auto;
+    mask-image: linear-gradient(black 81%, transparent);
+  }
+  .hero-frame .prism canvas {
+    mask-image: none;
+  }
+  .hero-frame::after {
+    background: linear-gradient(
+      transparent calc(var(--art-height) * 0.81),
+      #08081c var(--art-height)
+    );
+  }
+  .hero-frame :is(.hero-content, .stage) {
+    width: 100%;
+    min-height: 0;
+    padding: calc(var(--art-height) * 0.85) 14px 23px;
+    text-align: center;
+  }
+  .hero-frame h1,
+  .landing .hero-content h1 {
+    font-size: clamp(26px, 7.9vw, 42px);
+  }
+  .page-title,
+  .subhero .prompts {
+    justify-content: center;
+  }
+  .landing .hero-content h1 em,
+  .subhero .leadtext p {
+    margin-inline: auto;
+  }
+  .subhero .leadtext p {
+    max-width: 380px;
+  }
+}
+
+/* Compact workspace headers; Home and Catalogue retain their original artwork. */
+#root .subhero.workspace-hero {background:linear-gradient(115deg,#14112e,#24204c 72%,#30245a);border-radius:18px;}
+#root .workspace-hero::after {background:none;}
+#root .workspace-hero .stage {width:100%;min-height:0;padding:30px 36px; text-align:left;}
+#root .workspace-hero .page-title {font-size:clamp(26px,3vw,38px);justify-content:flex-start;margin-bottom:10px;}
+#root .workspace-hero .leadtext p {max-width:760px;margin:0;color:#e0ddf4;text-wrap:pretty;}
+@media(max-width:720px){#root .workspace-hero .stage{padding:22px 18px;}#root .workspace-hero .page-title{font-size:27px;} }
+@media(min-width:1025px){#root .mast .settings-link{width:auto;padding-inline:12px;gap:7px;}}
+
+/* Rendering, keyboard access and responsive workspace refinements. */
+.hero-frame { overflow: hidden; background-clip: padding-box; }
+.hero-frame .prism canvas { display: block; inset: 0; border: 0; }
+:root[data-theme="dark"] .hero-frame::before { border-color: transparent; }
+:root[data-theme="dark"] .hero-frame { box-shadow: none; }
+#root .workspace-hero .leadtext p { width: 100%; max-width: 760px; }
+#root .workspace-hero .page-title { overflow-wrap: anywhere; }
+#root main :is(input, select, textarea):focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+#root .query input:focus-visible { outline: none; }
+#root .query:focus-within { outline: 2px solid var(--brand); outline-offset: 2px; }
+#root :is(.surface, .card-row, .stage, .hero-content) { min-width: 0; }
+@media (hover: none) { #root .btn:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { #root .btn:hover { transform: none; } }

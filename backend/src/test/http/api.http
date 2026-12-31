@@ -1,0 +1,60 @@
+@base = http://127.0.0.1:8080/api
+
+### Model configuration and indexing state (no credentials)
+GET {{base}}/ai/status
+
+### Saved models, menu options, key mode and refresh counts
+# Test or replace keys in AI settings. Keep credentials out of this file.
+GET {{base}}/ai/settings
+
+### Check the current database, extension and distance operator
+GET {{base}}/ai/settings/database
+
+### Optional live probe. Copy model IDs from GET /ai/settings. This uses Gemini quota.
+POST {{base}}/ai/settings/test
+Content-Type: application/json
+
+{"chatModel":"gemini-3.5-flash-lite","embeddingModel":"gemini-embedding-2"}
+
+### Product list
+GET {{base}}/products
+
+### Create product with optional manual vector
+# @name createProduct
+POST {{base}}/products
+Content-Type: application/json
+
+{"name":"Pear-{{$guid}}","description":"Sweet green fruit for snacks.","price":0.80,"embedding":[0.95,0.9,0.05]}
+
+### Individual details
+GET {{base}}/products/{{createProduct.response.body.$.id}}
+
+### Change the created product's price
+PUT {{base}}/products/{{createProduct.response.body.$.id}}/price?price=0.75
+
+### Change text and queue reindexing
+PUT {{base}}/products/{{createProduct.response.body.$.id}}/description
+Content-Type: application/json
+
+{"description":"A crisp pear for a fruit salad."}
+
+### Manual cosine search
+POST {{base}}/products/search?limit=3
+Content-Type: application/json
+
+[1,1,0]
+
+### The following two requests use the configured Gemini account
+POST {{base}}/ai/search
+Content-Type: application/json
+
+{"text":"something to drive nails into wood","limit":3,"budget":20}
+
+### Ask a product question
+POST {{base}}/ai/chat
+Content-Type: application/json
+
+{"text":"Which fruit can I buy for less than a pound?","history":[],"budget":0.99}
+
+### Delete the test product
+DELETE {{base}}/products/{{createProduct.response.body.$.id}}

@@ -1,0 +1,38 @@
+{
+  "name": "clairetech-vectorbase",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "test": "vitest run",
+    "build": "tsc --noEmit && vite build",
+    "demo": "vite build --mode demo && node scripts/inline-demo.mjs",
+    "preview": "vite preview",
+    "bundle": "npm run build && npm run demo",
+    "test:browser": "node tests/responsive.mjs",
+    "format": "prettier --write src scripts tests *.ts index.html",
+    "icons": "node scripts/icons.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.5",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@twemoji/svg": "15.0.0",
+    "bootstrap": "^5.3.6",
+    "lucide-react": "^1.96.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "~5.9.2",
+    "vite": "^7.1.0",
+    "vite-plugin-singlefile": "^2.3.0",
+    "vitest": "^4.0.0"
+  },
+  "version": "1.0.0"
+}
