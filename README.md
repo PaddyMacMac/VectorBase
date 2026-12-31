@@ -20,11 +20,11 @@ The internal Windows launcher and shortcut icon live in `scripts/`. Use the root
 
 ## Development
 
-Use Node.js 22.12+ (or a compatible newer version), Java 27 and Docker Desktop. From `frontend`, run `npm ci`, `npm run dev` for Vite development, `npm test` for unit tests, `npm run build` for production output, or `npm run demo` for the offline preview (`demo/index.html`). The Vite development server proxies API requests to the backend on port 8080.
+Use Node.js 22.12+ (or a compatible newer version), Java 27 and Docker Desktop. From `frontend`, run `npm ci`, `npm run dev` for Vite development, `npm test` for unit tests, `npm run build` for production output, or `npm run demo` for the offline preview (`frontend/demo/index.html`). The Vite development server proxies API requests to the backend on port 8080.
 
 Build the frontend before running `backend/mvnw.cmd clean verify` (or `./mvnw clean verify` on Unix). Maven packages `frontend/dist` as Spring static resources and writes the executable to `backend/target`. The launcher builds with tests skipped; CI runs tests separately. For browser tests, run `npm run bundle` then `npm run test:browser` in `frontend` with Chrome installed. The offline demo uses sample data, not the live database.
 
-Source assets belong in `frontend/src/assets`; public files belong in `frontend/public`. Generated build files belong in `dist`, `demo` or `target`. The root `preview.html` is an intentionally included offline snapshot; it does not use the live backend. Running `npm run demo` regenerates both `demo/index.html` and the root `preview.html` from current source. Third-party licence obligations still apply when distributing builds.
+Source assets belong in `frontend/src/assets`; public files belong in `frontend/public`. Generated build files belong in `dist`, `demo` or `target`. The root `preview.html` is a lightweight link to the hosted offline demo, not a bundled copy of the app. GitHub Pages builds the demo from frontend sources; run `npm run demo` or `VectorBase.cmd Preview` to generate and open a local offline preview. Third-party licence obligations still apply when distributing builds.
 
 ## Backend structure
 

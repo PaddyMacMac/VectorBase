@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, copyFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 const dir = "demo";
 const file = dir + "/index.html";
 const html = readFileSync(file, "utf8").replace(
@@ -44,5 +44,3 @@ writeFileSync(
     credits.replaceAll("--", "- -") +
     " -->",
 );
-
-copyFileSync(file, "../preview.html");
