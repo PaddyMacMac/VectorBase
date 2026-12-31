@@ -47,5 +47,3 @@ Frontend source is organised by feature under `frontend/src/features` (catalogue
 ### Loading performance and search visibility
 
 Hero artwork uses WebP; assistant, lab, guide and settings are loaded on demand in the normal SPA build. Spring Boot compresses eligible text and JSON responses. The local application remains `noindex`. For an intentionally public **offline demonstration** only, set `VITE_PUBLIC_SITE=true` before running `npm run demo` to enable indexing of the single landing document. Fragment routes are not independently indexable pages; public multi-page SEO would require a separate public site or prerendered routes. No canonical URL or sitemap is invented without a deployment URL. The public UI flag is not access control; never expose the local REST service on its strength.
-
-Engineering conventions for future changes are in [AGENTS.md](AGENTS.md).
