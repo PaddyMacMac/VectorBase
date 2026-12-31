@@ -2,6 +2,12 @@
 
 A local product catalogue with vector search and a Gemini-powered assistant.
 
+[Open the offline demo](https://paddymacmac.github.io/VectorBase/) · [View the source](https://github.com/PaddyMacMac/VectorBase)
+
+![VectorBase homepage](screenshots/vectorbase-home.png)
+
+The public demo runs in your browser with sample data. It does not connect to a backend or send requests to Gemini.
+
 ## Run on Windows
 
 Extract the source ZIP and double-click `VectorBase.cmd`. The launcher offers to install Java 27, Node.js and Docker Desktop if missing, builds the frontend and backend, starts the local database and opens the browser. Internet access and first-time installation approvals are required. Restart Windows if requested. Each fresh start builds from source; no executable is bundled.
@@ -18,7 +24,7 @@ Use Node.js 22.12+ (or a compatible newer version), Java 27 and Docker Desktop. 
 
 Build the frontend before running `backend/mvnw.cmd clean verify` (or `./mvnw clean verify` on Unix). Maven packages `frontend/dist` as Spring static resources and writes the executable to `backend/target`. The launcher builds with tests skipped; CI runs tests separately. For browser tests, run `npm run bundle` then `npm run test:browser` in `frontend` with Chrome installed. The offline demo uses sample data, not the live database.
 
-Source assets belong in `frontend/src/assets`; public files belong in `frontend/public`. Generated build files belong in `dist`, `demo` or `target`. The root `preview.html` is an intentionally included offline snapshot; it does not use the live backend. Third-party licence obligations still apply when distributing builds.
+Source assets belong in `frontend/src/assets`; public files belong in `frontend/public`. Generated build files belong in `dist`, `demo` or `target`. The root `preview.html` is an intentionally included offline snapshot; it does not use the live backend. Running `npm run demo` regenerates both `demo/index.html` and the root `preview.html` from current source. Third-party licence obligations still apply when distributing builds.
 
 ## Backend structure
 
@@ -40,6 +46,6 @@ Frontend source is organised by feature under `frontend/src/features` (catalogue
 
 ### Loading performance and search visibility
 
-Hero artwork uses WebP; assistant, lab, guide and settings are loaded on demand in the normal SPA build. Spring Boot compresses eligible text and JSON responses. The local application remains `noindex`. For an intentionally public **offline demonstration** only, set `VITE_PUBLIC_SITE=true` before running `npm run demo` to enable indexing of the single landing document. Fragment routes are not independently indexable pages; public multi-page SEO would require a separate public site or prerendered routes. No canonical URL or sitemap is invented without a deployment URL. The public UI flag is not access control; never expose the local REST service on its strength. The included root preview uses optimised WebP artwork but its JavaScript is an older snapshot. Running `npm run demo` regenerates both `demo/index.html` and the root `preview.html` from current source.
+Hero artwork uses WebP; assistant, lab, guide and settings are loaded on demand in the normal SPA build. Spring Boot compresses eligible text and JSON responses. The local application remains `noindex`. For an intentionally public **offline demonstration** only, set `VITE_PUBLIC_SITE=true` before running `npm run demo` to enable indexing of the single landing document. Fragment routes are not independently indexable pages; public multi-page SEO would require a separate public site or prerendered routes. No canonical URL or sitemap is invented without a deployment URL. The public UI flag is not access control; never expose the local REST service on its strength.
 
 Engineering conventions for future changes are in [AGENTS.md](AGENTS.md).
