@@ -13,26 +13,38 @@ const widths = [
 const browser = await chromium.launch({
   channel: process.env.BROWSER_CHANNEL || "chrome",
 });
-async function checkBrand(page) {
-  const images = await page.evaluate(async () => {
+async function checkBrand(page, includeIco = true) {
+  const images = await page.evaluate(async (checkIco) => {
     const marks = [...document.querySelectorAll(".brand img,.foot-brand img")];
     const icons = [
       ...document.querySelectorAll(
         'link[rel="icon"],link[rel="apple-touch-icon"]',
       ),
-    ].map((link) => {
-      const img = new Image();
-      img.src = link.href;
-      return img;
-    });
+    ]
+      .filter((link) => checkIco || !link.href.endsWith(".ico"))
+      .map((link) => {
+        const img = new Image();
+        img.src = link.href;
+        return img;
+      });
     return Promise.all(
-      [...marks, ...icons].map(async (image) => {
-        await image.decode();
+      [...marks, ...icons].map(async (image, index) => {
+        try {
+          await image.decode();
+        } catch {
+          const source = image.src.startsWith("data:")
+            ? "inline asset"
+            : new URL(image.src).pathname;
+          throw new Error(`Brand asset ${index} could not decode (${source}).`);
+        }
         return image.naturalWidth;
       }),
     );
-  });
-  assert.deepEqual(images, [64, 64, 64, 32, 180]);
+  }, includeIco);
+  assert.deepEqual(
+    images,
+    includeIco ? [64, 64, 48, 64, 32, 180] : [64, 64, 64, 32, 180],
+  );
 }
 const errors = [];
 try {
@@ -80,6 +92,7 @@ try {
           c = hero.querySelector("canvas");
         return {
           count: heads.length,
+          canvas: Boolean(c),
           offset:
             h.getBoundingClientRect().top - hero.getBoundingClientRect().top,
           icon:
@@ -88,21 +101,26 @@ try {
           overflow:
             document.documentElement.scrollWidth > innerWidth + 1 ||
             h.scrollWidth > h.clientWidth + 1,
-          labels: [...(c.labels ?? [])].sort(),
+          labels: c ? [...(c.labels ?? [])].sort() : [],
         };
       });
       const id = slug + " at " + width;
       assert.equal(layout.count, 1, id);
       assert.ok(layout.icon, id);
       assert.equal(layout.overflow, false, id);
+      const hasCanvas = slug === "catalogue" || slug === "home";
+      assert.equal(layout.canvas, hasCanvas, id);
       assert.deepEqual(
         layout.labels,
-        ["AI", "Agents", "LLMs", "MCP", "RAG", "Search", "Workflows"],
+        hasCanvas
+          ? ["AI", "Agents", "LLMs", "MCP", "RAG", "Search", "Workflows"]
+          : [],
         id,
       );
-      if (!offsets.has(width)) offsets.set(width, layout.offset);
+      const offsetKey = (hasCanvas ? "art" : "workspace") + ":" + width;
+      if (!offsets.has(offsetKey)) offsets.set(offsetKey, layout.offset);
       assert.ok(
-        Math.abs(offsets.get(width) - layout.offset) < 1,
+        Math.abs(offsets.get(offsetKey) - layout.offset) < 1,
         id + " heading offset " + layout.offset,
       );
     }
@@ -123,6 +141,7 @@ try {
     page
       .locator(".hero-frame:visible canvas")
       .evaluate((c) => c.toDataURL().slice(-50000));
+  await navigate("Home");
   await click("Play animation");
   await page.waitForTimeout(300);
   const first = await frame();
@@ -149,7 +168,7 @@ try {
   await page.locator(".match:visible").first().waitFor();
   await navigate("How it works");
   await click("Hammer");
-  await navigate("AI settings");
+  await navigate("AI Settings");
   await click("Use sample key");
   await click("Test key");
   await page
@@ -175,6 +194,9 @@ try {
   });
   try {
     const origin = server.resolvedUrls.local[0];
+    const favicon = await fetch(new URL("/favicon.ico", origin));
+    assert.equal(favicon.status, 200);
+    assert.match(favicon.headers.get("content-type") ?? "", /image\/x-icon/);
     const live = await browser.newPage({ reducedMotion: "reduce" });
     live.setDefaultTimeout(6500);
     await live.route("**/api/**", (route) =>
@@ -184,7 +206,7 @@ try {
       const url = new URL("/#/" + item.slug, origin);
       await live.goto(url.href);
       await live.waitForSelector(".page-title:visible");
-      await checkBrand(live);
+      await checkBrand(live, false);
       assert.equal(await live.title(), item.title);
       await live.reload();
       await live.waitForSelector(".page-title:visible");
